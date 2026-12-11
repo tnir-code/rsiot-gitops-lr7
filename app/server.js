@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.json({ service: 'rules', version, message: 'Сервис правил запущен' });
+  res.json({ service: 'rules', version, message: 'Правила обновлены через GitOps' });
 });
 
 app.get('/health/live', (req, res) => {
