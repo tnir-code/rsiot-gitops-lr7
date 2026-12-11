@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules
+  namespace: gitops10
+  labels:
+    app: rules
+    org.bstu.course: RSIOT
+    org.bstu.variant: "10"
+    org.bstu.slug: "230272-v10"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rules
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: rules
+        org.bstu.course: RSIOT
+        org.bstu.variant: "10"
+        org.bstu.slug: "230272-v10"
+    spec:
+      containers:
+        - name: rules
+          image: ghcr.io/tnir-code/rules:0000000000000000000000000000000000000000
+          ports:
+            - name: http
+              containerPort: 8090
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: rules-config
+                  key: PORT
+            - name: ALERT_THRESHOLD_C
+              valueFrom:
+                configMapKeyRef:
+                  name: rules-config
+                  key: ALERT_THRESHOLD_C
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 400m
+              memory: 256Mi
