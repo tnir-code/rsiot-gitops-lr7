@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: rules
-          image: ghcr.io/tnir-code/rules:0840b7cab3cdca4469c31a6f18248290140f3fd4
+          image: ghcr.io/tnir-code/rules:missing-lr7-0840b7ca
           ports:
             - name: http
               containerPort: 8090
